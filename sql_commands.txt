@@ -1,0 +1,42 @@
+USE `goit-rdb-hw-03`;
+
+-- SQL-запит, який для таблиці orders з атрибута date витягує рік, місяць і число у три окремі атрибути поряд з атрибутом id та оригінальним атрибутом date. 
+
+SELECT 
+    id, 
+    date, 
+    YEAR(date) AS order_year, 
+    MONTH(date) AS order_month, 
+    DAY(date) AS order_day
+FROM orders;
+
+-- SQL-запит, який для таблиці orders до атрибута date додає один день та виводить атрибут id, оригінальний атрибут date та результат додавання.
+
+SELECT 
+    id, 
+    date, 
+    DATE_ADD(date, INTERVAL 1 DAY) AS date_plus_one
+FROM orders;
+
+-- SQL-запит, який для таблиці orders для атрибута date відображає кількість секунд з початку відліку (показує його значення timestamp) та виводить атрибут id, оригінальний атрибут date та результат роботи функції.
+
+SELECT 
+    id, 
+    date, 
+    UNIX_TIMESTAMP(date) AS date_timestamp
+FROM orders;
+
+-- SQL-запит, який рахує, скільки таблиця orders містить рядків з атрибутом date у межах між 1996-07-10 00:00:00 та 1996-10-08 00:00:00.
+
+SELECT COUNT(*) AS orders_count
+FROM orders
+WHERE date BETWEEN '1996-07-10 00:00:00' AND '1996-10-08 00:00:00';
+
+-- SQL-запит, який для таблиці orders виводить на екран атрибут id, атрибут date та JSON-об’єкт {"id": <атрибут id рядка>, "date": <атрибут date рядка>}. 
+
+SELECT 
+    id, 
+    date, 
+    JSON_OBJECT('id', id, 'date', date) AS json_data
+FROM orders;
+
